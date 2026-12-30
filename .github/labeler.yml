@@ -1,0 +1,17 @@
+translation:
+  - changed-files:
+      - any-glob-to-any-file: custom_components/goodwe/translations/**
+
+documentation:
+  - changed-files:
+      - any-glob-to-any-file:
+          - docs/**
+          - README.md
+
+integration:
+  - changed-files:
+      - any-glob-to-any-file: custom_components/**
+
+github_actions:
+  - changed-files:
+      - any-glob-to-any-file: .github/**

@@ -1,0 +1,76 @@
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions: {}
+
+jobs:
+  checks:
+    # A release whose checks fail gets no zip, so HACS cannot install it.
+    name: Check the tagged code
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check that the tag is a version
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          if ! [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(b[0-9]+)?$ ]]; then
+            echo "::error::The tag $TAG is not a version such as v1.6.0 or v1.6.0b1"
+            exit 1
+          fi
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - name: Install test dependencies
+        run: python scripts/install_test_deps.py
+      - name: Ruff
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: Mypy
+        run: mypy
+      - name: Tests
+        run: pytest
+
+  release:
+    name: Attach integration zip to release
+    needs: checks
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The version in the manifest comes from the tag.
+      - name: Write the version of the tag into manifest.json
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          manifest=custom_components/goodwe/manifest.json
+          jq --indent 2 --arg version "${TAG#v}" '.version = $version' "$manifest" > manifest.tmp
+          mv manifest.tmp "$manifest"
+          grep '"version"' "$manifest"
+
+      - name: Create zip and its checksum
+        run: |
+          cd custom_components/goodwe
+          zip -r ../../goodwe.zip .
+          cd ../..
+          sha256sum goodwe.zip > goodwe.zip.sha256
+
+      - name: Upload zip to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" goodwe.zip goodwe.zip.sha256 --repo "$GITHUB_REPOSITORY"

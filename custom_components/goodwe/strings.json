@@ -1,0 +1,341 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "GoodWe inverter",
+        "description": "Enter the address of the communication dongle. Whether it talks Modbus TCP or UDP is found out for you.",
+        "data": {
+          "host": "IP address"
+        },
+        "data_description": {
+          "host": "Give the dongle a fixed address in your router. Home Assistant must be able to reach it, also across VLANs."
+        }
+      },
+      "reconfigure": {
+        "title": "Change the address",
+        "data": {
+          "host": "IP address"
+        },
+        "data_description": {
+          "host": "The new address of the same inverter."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "No answer. Check the address, and whether Modbus TCP is switched on in the dongle. At night the inverter is off.",
+      "unsupported": "This inverter is not of the DT family (DT, MS, D-NS, XS). Use the GoodWe integration of Home Assistant itself.",
+      "unknown": "Unexpected error, see the log."
+    },
+    "abort": {
+      "already_configured": "This inverter is already set up.",
+      "another_inverter": "Another inverter answers at that address.",
+      "reconfigure_successful": "The address has been changed."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Polling",
+        "data": {
+          "scan_interval": "Interval",
+          "network_timeout": "Wait for an answer",
+          "network_retries": "Retries",
+          "modbus_id": "Modbus ID",
+          "keep_alive": "Keep the connection open"
+        },
+        "data_description": {
+          "scan_interval": "Choose 30 seconds or more if the SEMS app starts missing data.",
+          "modbus_id": "Leave at 0 for the default of the inverter."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "waiting": "Waiting for sun",
+          "normal": "Producing",
+          "fault": "Fault",
+          "checking": "Checking the grid",
+          "sleeping": "Sleeping"
+        }
+      },
+      "timestamp": {
+        "name": "Timestamp"
+      },
+      "vpv1": {
+        "name": "PV1 Voltage"
+      },
+      "ipv1": {
+        "name": "PV1 Current"
+      },
+      "ppv1": {
+        "name": "PV1 Power"
+      },
+      "vpv2": {
+        "name": "PV2 Voltage"
+      },
+      "ipv2": {
+        "name": "PV2 Current"
+      },
+      "ppv2": {
+        "name": "PV2 Power"
+      },
+      "vpv3": {
+        "name": "PV3 Voltage"
+      },
+      "ipv3": {
+        "name": "PV3 Current"
+      },
+      "ppv3": {
+        "name": "PV3 Power"
+      },
+      "vpv4": {
+        "name": "PV4 Voltage"
+      },
+      "ipv4": {
+        "name": "PV4 Current"
+      },
+      "ppv4": {
+        "name": "PV4 Power"
+      },
+      "ppv": {
+        "name": "PV Power"
+      },
+      "vline1": {
+        "name": "On-grid L1-L2 Voltage"
+      },
+      "vline2": {
+        "name": "On-grid L2-L3 Voltage"
+      },
+      "vline3": {
+        "name": "On-grid L3-L1 Voltage"
+      },
+      "vgrid1": {
+        "name": "On-grid L1 Voltage"
+      },
+      "igrid1": {
+        "name": "On-grid L1 Current"
+      },
+      "fgrid1": {
+        "name": "On-grid L1 Frequency"
+      },
+      "pgrid1": {
+        "name": "On-grid L1 Power"
+      },
+      "vgrid2": {
+        "name": "On-grid L2 Voltage"
+      },
+      "igrid2": {
+        "name": "On-grid L2 Current"
+      },
+      "fgrid2": {
+        "name": "On-grid L2 Frequency"
+      },
+      "pgrid2": {
+        "name": "On-grid L2 Power"
+      },
+      "vgrid3": {
+        "name": "On-grid L3 Voltage"
+      },
+      "igrid3": {
+        "name": "On-grid L3 Current"
+      },
+      "fgrid3": {
+        "name": "On-grid L3 Frequency"
+      },
+      "pgrid3": {
+        "name": "On-grid L3 Power"
+      },
+      "total_inverter_power": {
+        "name": "Total Power"
+      },
+      "work_mode": {
+        "name": "Work Mode code"
+      },
+      "work_mode_label": {
+        "name": "Work Mode"
+      },
+      "error_codes": {
+        "name": "Error Codes"
+      },
+      "warning_code": {
+        "name": "Warning code"
+      },
+      "apparent_power": {
+        "name": "Apparent Power"
+      },
+      "reactive_power": {
+        "name": "Reactive Power"
+      },
+      "total_input_power": {
+        "name": "Total Input Power"
+      },
+      "power_factor": {
+        "name": "Power Factor"
+      },
+      "temperature": {
+        "name": "Inverter Temperature"
+      },
+      "temperature_heatsink": {
+        "name": "Heatsink Temperature"
+      },
+      "e_day": {
+        "name": "Today's PV Generation"
+      },
+      "e_total": {
+        "name": "Total PV Generation"
+      },
+      "h_total": {
+        "name": "Hours Total"
+      },
+      "safety_country": {
+        "name": "Safety Country code"
+      },
+      "safety_country_label": {
+        "name": "Safety Country"
+      },
+      "funbit": {
+        "name": "FunctionBit"
+      },
+      "vbus": {
+        "name": "Bus Voltage"
+      },
+      "vnbus": {
+        "name": "NBus Voltage"
+      },
+      "derating_mode": {
+        "name": "Derating Mode code"
+      },
+      "derating_mode_label": {
+        "name": "Derating Mode"
+      },
+      "rssi": {
+        "name": "RSSI"
+      },
+      "meter_active_power": {
+        "name": "Meter Active Power"
+      },
+      "meter_e_total_exp": {
+        "name": "Meter Total Energy (export)"
+      },
+      "meter_e_total_imp": {
+        "name": "Meter Total Energy (import)"
+      },
+      "meter_comm_status": {
+        "name": "Meter Communication Status code"
+      },
+      "meter_comm_label": {
+        "name": "Meter Communication Status"
+      },
+      "house_consumption": {
+        "name": "House Consumption"
+      },
+      "leakage_current": {
+        "name": "Leakage Current"
+      }
+    },
+    "binary_sensor": {
+      "connection": {
+        "name": "Connection"
+      },
+      "fault": {
+        "name": "Fault",
+        "state_attributes": {
+          "reasons": {
+            "name": "Reasons"
+          }
+        }
+      },
+      "derating": {
+        "name": "Output limited",
+        "state_attributes": {
+          "reasons": {
+            "name": "Reasons"
+          }
+        }
+      }
+    },
+    "number": {
+      "grid_export_limit": {
+        "name": "Grid export limit"
+      }
+    },
+    "switch": {
+      "grid_export_limit_switch": {
+        "name": "Grid export limit switch"
+      }
+    },
+    "button": {
+      "synchronize_clock": {
+        "name": "Synchronize inverter clock"
+      },
+      "start_inverter": {
+        "name": "Start inverter"
+      },
+      "stop_inverter": {
+        "name": "Stop inverter"
+      }
+    }
+  },
+  "exceptions": {
+    "asleep": {
+      "message": "The inverter is asleep and cannot be changed until the sun is up."
+    },
+    "no_answer": {
+      "message": "The inverter does not answer. It is off at night."
+    },
+    "unsupported": {
+      "message": "{model} is not of the DT family. Remove this custom integration to go back to the one of Home Assistant itself."
+    },
+    "read_failed": {
+      "message": "Could not read {parameter}: {error}"
+    },
+    "write_failed": {
+      "message": "Could not change {parameter}: {error}"
+    },
+    "device_not_found": {
+      "message": "That device is not an inverter that is up and running."
+    }
+  },
+  "services": {
+    "get_parameter": {
+      "name": "Read inverter parameter",
+      "description": "Reads a setting of the inverter, and returns it or stores it in a helper.",
+      "fields": {
+        "device_id": {
+          "name": "Inverter",
+          "description": "The inverter to read."
+        },
+        "parameter": {
+          "name": "Parameter",
+          "description": "Name of the setting."
+        },
+        "entity_id": {
+          "name": "Helper",
+          "description": "Helper to store the value in."
+        }
+      }
+    },
+    "set_parameter": {
+      "name": "Change inverter parameter",
+      "description": "Writes a setting straight to the inverter. A wrong value can stop it or damage it.",
+      "fields": {
+        "device_id": {
+          "name": "Inverter",
+          "description": "The inverter to change."
+        },
+        "parameter": {
+          "name": "Parameter",
+          "description": "Name of the setting."
+        },
+        "value": {
+          "name": "Value",
+          "description": "The new value, a whole number."
+        }
+      }
+    }
+  }
+}

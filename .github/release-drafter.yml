@@ -1,0 +1,29 @@
+# Keeps a draft of the next release up to date after every merge.
+name-template: "v$RESOLVED_VERSION"
+tag-template: "v$RESOLVED_VERSION"
+pr-template: "- $PR_TITLE @$PR_AUTHOR (#$PR_NUMBER)"
+category-template: "### $TITLE"
+sort-direction: ascending
+
+categories:
+  - title: "✨ New features"
+    semver-increment: minor
+    when:
+      label: "enhancement"
+  - title: "🐛 Bug fixes"
+    when:
+      label: "bug"
+  - title: "⬆️ Dependency updates"
+    collapse-after: 0
+    when:
+      label: "dependencies"
+  - title: "🧰 Other changes"
+    collapse-after: 0
+  - type: pre-exclude
+    when:
+      label: "release"
+
+template: |
+  ## What changed
+
+  $CHANGES

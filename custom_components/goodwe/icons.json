@@ -1,0 +1,17 @@
+{
+  "entity": {
+    "binary_sensor": { "derating": { "default": "mdi:speedometer", "state": { "on": "mdi:speedometer-slow" } } },
+    "button": {
+      "synchronize_clock": { "default": "mdi:clock-check-outline" },
+      "start_inverter": { "default": "mdi:power" },
+      "stop_inverter": { "default": "mdi:power-off" }
+    },
+    "number": { "grid_export_limit": { "default": "mdi:transmission-tower-export" } },
+    "sensor": { "status": { "default": "mdi:solar-power", "state": { "sleeping": "mdi:weather-night", "fault": "mdi:alert" } } },
+    "switch": { "grid_export_limit_switch": { "default": "mdi:transmission-tower-export" } }
+  },
+  "services": {
+    "get_parameter": { "service": "mdi:download" },
+    "set_parameter": { "service": "mdi:upload" }
+  }
+}

@@ -1,0 +1,33 @@
+name: Something is not working
+description: An entity that is missing or wrong, or a setup that fails.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what you expected instead
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model of the inverter, and type of dongle
+      placeholder: "GW4K-DT, WiFi/LAN Kit-20"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version of the integration, and of Home Assistant
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: Settings → Devices & services → GoodWe, the three dots, **Download diagnostics**. Address and serial number are left out of it.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log lines mentioning goodwe
+      render: text

@@ -1,0 +1,38 @@
+get_parameter:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: goodwe
+    parameter:
+      required: true
+      example: grid_export_limit
+      selector:
+        text:
+    entity_id:
+      selector:
+        entity:
+          domain:
+            - input_number
+            - input_text
+set_parameter:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: goodwe
+    parameter:
+      required: true
+      example: shadow_scan_pv1
+      selector:
+        text:
+    value:
+      required: true
+      example: 1
+      selector:
+        number:
+          min: -32768
+          max: 65535
+          mode: box

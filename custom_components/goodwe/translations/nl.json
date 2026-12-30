@@ -1,0 +1,341 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "GoodWe-omvormer",
+        "description": "Vul het adres van de communicatiedongle in. Of die Modbus TCP of UDP spreekt, wordt vanzelf uitgezocht.",
+        "data": {
+          "host": "IP-adres"
+        },
+        "data_description": {
+          "host": "Geef de dongle een vast adres in je router. Home Assistant moet erbij kunnen, ook als die op een ander VLAN zit."
+        }
+      },
+      "reconfigure": {
+        "title": "Adres wijzigen",
+        "data": {
+          "host": "IP-adres"
+        },
+        "data_description": {
+          "host": "Het nieuwe adres van dezelfde omvormer."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Geen antwoord. Controleer het adres en of Modbus TCP aanstaat in de dongle. 's Nachts staat de omvormer uit.",
+      "unsupported": "Deze omvormer is niet van de DT-familie (DT, MS, D-NS, XS). Gebruik de GoodWe-integratie van Home Assistant zelf.",
+      "unknown": "Onverwachte fout, zie het logboek."
+    },
+    "abort": {
+      "already_configured": "Deze omvormer is al ingesteld.",
+      "another_inverter": "Op dat adres antwoordt een andere omvormer.",
+      "reconfigure_successful": "Het adres is gewijzigd."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Uitlezen",
+        "data": {
+          "scan_interval": "Interval",
+          "network_timeout": "Wachten op antwoord",
+          "network_retries": "Nieuwe pogingen",
+          "modbus_id": "Modbus-ID",
+          "keep_alive": "Verbinding openhouden"
+        },
+        "data_description": {
+          "scan_interval": "Kies 30 seconden of meer als de SEMS-app gegevens gaat missen.",
+          "modbus_id": "Laat op 0 staan voor de standaardwaarde van de omvormer."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "waiting": "Wacht op zon",
+          "normal": "Levert",
+          "fault": "Storing",
+          "checking": "Controleert het net",
+          "sleeping": "Slaapt"
+        }
+      },
+      "timestamp": {
+        "name": "Tijdstip"
+      },
+      "vpv1": {
+        "name": "PV1 spanning"
+      },
+      "ipv1": {
+        "name": "PV1 stroom"
+      },
+      "ppv1": {
+        "name": "PV1 vermogen"
+      },
+      "vpv2": {
+        "name": "PV2 spanning"
+      },
+      "ipv2": {
+        "name": "PV2 stroom"
+      },
+      "ppv2": {
+        "name": "PV2 vermogen"
+      },
+      "vpv3": {
+        "name": "PV3 spanning"
+      },
+      "ipv3": {
+        "name": "PV3 stroom"
+      },
+      "ppv3": {
+        "name": "PV3 vermogen"
+      },
+      "vpv4": {
+        "name": "PV4 spanning"
+      },
+      "ipv4": {
+        "name": "PV4 stroom"
+      },
+      "ppv4": {
+        "name": "PV4 vermogen"
+      },
+      "ppv": {
+        "name": "PV-vermogen"
+      },
+      "vline1": {
+        "name": "Netspanning L1-L2"
+      },
+      "vline2": {
+        "name": "Netspanning L2-L3"
+      },
+      "vline3": {
+        "name": "Netspanning L3-L1"
+      },
+      "vgrid1": {
+        "name": "Netspanning L1"
+      },
+      "igrid1": {
+        "name": "Netstroom L1"
+      },
+      "fgrid1": {
+        "name": "Netfrequentie L1"
+      },
+      "pgrid1": {
+        "name": "Vermogen L1"
+      },
+      "vgrid2": {
+        "name": "Netspanning L2"
+      },
+      "igrid2": {
+        "name": "Netstroom L2"
+      },
+      "fgrid2": {
+        "name": "Netfrequentie L2"
+      },
+      "pgrid2": {
+        "name": "Vermogen L2"
+      },
+      "vgrid3": {
+        "name": "Netspanning L3"
+      },
+      "igrid3": {
+        "name": "Netstroom L3"
+      },
+      "fgrid3": {
+        "name": "Netfrequentie L3"
+      },
+      "pgrid3": {
+        "name": "Vermogen L3"
+      },
+      "total_inverter_power": {
+        "name": "Geleverd vermogen"
+      },
+      "work_mode": {
+        "name": "Bedrijfsmodus code"
+      },
+      "work_mode_label": {
+        "name": "Bedrijfsmodus"
+      },
+      "error_codes": {
+        "name": "Foutcodes"
+      },
+      "warning_code": {
+        "name": "Waarschuwingscode"
+      },
+      "apparent_power": {
+        "name": "Schijnbaar vermogen"
+      },
+      "reactive_power": {
+        "name": "Blindvermogen"
+      },
+      "total_input_power": {
+        "name": "Totaal ingangsvermogen"
+      },
+      "power_factor": {
+        "name": "Arbeidsfactor"
+      },
+      "temperature": {
+        "name": "Temperatuur omvormer"
+      },
+      "temperature_heatsink": {
+        "name": "Temperatuur koellichaam"
+      },
+      "e_day": {
+        "name": "Opbrengst vandaag"
+      },
+      "e_total": {
+        "name": "Totale opbrengst"
+      },
+      "h_total": {
+        "name": "Draaiuren"
+      },
+      "safety_country": {
+        "name": "Landinstelling code"
+      },
+      "safety_country_label": {
+        "name": "Landinstelling"
+      },
+      "funbit": {
+        "name": "Functiebits"
+      },
+      "vbus": {
+        "name": "Busspanning"
+      },
+      "vnbus": {
+        "name": "NBus-spanning"
+      },
+      "derating_mode": {
+        "name": "Begrenzing code"
+      },
+      "derating_mode_label": {
+        "name": "Reden begrenzing"
+      },
+      "rssi": {
+        "name": "Signaalsterkte"
+      },
+      "meter_active_power": {
+        "name": "Vermogen meter"
+      },
+      "meter_e_total_exp": {
+        "name": "Totaal teruggeleverd (meter)"
+      },
+      "meter_e_total_imp": {
+        "name": "Totaal afgenomen (meter)"
+      },
+      "meter_comm_status": {
+        "name": "Status meterverbinding code"
+      },
+      "meter_comm_label": {
+        "name": "Status meterverbinding"
+      },
+      "house_consumption": {
+        "name": "Huisverbruik"
+      },
+      "leakage_current": {
+        "name": "Lekstroom"
+      }
+    },
+    "binary_sensor": {
+      "connection": {
+        "name": "Verbinding"
+      },
+      "fault": {
+        "name": "Storing",
+        "state_attributes": {
+          "reasons": {
+            "name": "Redenen"
+          }
+        }
+      },
+      "derating": {
+        "name": "Vermogen begrensd",
+        "state_attributes": {
+          "reasons": {
+            "name": "Redenen"
+          }
+        }
+      }
+    },
+    "number": {
+      "grid_export_limit": {
+        "name": "Teruglevergrens"
+      }
+    },
+    "switch": {
+      "grid_export_limit_switch": {
+        "name": "Teruglevergrens actief"
+      }
+    },
+    "button": {
+      "synchronize_clock": {
+        "name": "Klok gelijkzetten"
+      },
+      "start_inverter": {
+        "name": "Omvormer starten"
+      },
+      "stop_inverter": {
+        "name": "Omvormer stoppen"
+      }
+    }
+  },
+  "exceptions": {
+    "asleep": {
+      "message": "De omvormer slaapt en kan pas worden gewijzigd als de zon op is."
+    },
+    "no_answer": {
+      "message": "De omvormer antwoordt niet. 's Nachts staat hij uit."
+    },
+    "unsupported": {
+      "message": "{model} is niet van de DT-familie. Verwijder deze custom integratie om terug te gaan naar die van Home Assistant zelf."
+    },
+    "read_failed": {
+      "message": "Kon {parameter} niet lezen: {error}"
+    },
+    "write_failed": {
+      "message": "Kon {parameter} niet wijzigen: {error}"
+    },
+    "device_not_found": {
+      "message": "Dat apparaat is geen omvormer die actief is."
+    }
+  },
+  "services": {
+    "get_parameter": {
+      "name": "Parameter van omvormer lezen",
+      "description": "Leest een instelling van de omvormer en geeft die terug of zet die in een helper.",
+      "fields": {
+        "device_id": {
+          "name": "Omvormer",
+          "description": "De omvormer om te lezen."
+        },
+        "parameter": {
+          "name": "Parameter",
+          "description": "Naam van de instelling."
+        },
+        "entity_id": {
+          "name": "Helper",
+          "description": "Helper om de waarde in op te slaan."
+        }
+      }
+    },
+    "set_parameter": {
+      "name": "Parameter van omvormer wijzigen",
+      "description": "Schrijft een instelling rechtstreeks naar de omvormer. Een verkeerde waarde kan hem stilleggen of beschadigen.",
+      "fields": {
+        "device_id": {
+          "name": "Omvormer",
+          "description": "De omvormer om te wijzigen."
+        },
+        "parameter": {
+          "name": "Parameter",
+          "description": "Naam van de instelling."
+        },
+        "value": {
+          "name": "Waarde",
+          "description": "De nieuwe waarde, een geheel getal."
+        }
+      }
+    }
+  }
+}
