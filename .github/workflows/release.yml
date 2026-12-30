@@ -8,7 +8,7 @@ permissions: {}
 
 jobs:
   checks:
-    # A release whose checks fail gets no zip, so HACS cannot install it.
+    # A release whose checks fail gets no zip, so it cannot be installed.
     name: Check the tagged code
     runs-on: ubuntu-latest
     permissions:
