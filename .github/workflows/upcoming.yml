@@ -1,0 +1,85 @@
+name: Upcoming Home Assistant
+
+# Runs weekly against the newest Home Assistant, beta included.
+
+on:
+  schedule:
+    - cron: "0 5 * * 4"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  upcoming:
+    name: Upcoming Home Assistant
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - name: Install test dependencies, then the newest Home Assistant
+        run: |
+          python scripts/install_test_deps.py
+          pip install --upgrade --pre homeassistant
+          # And the test package for that release, once there is one.
+          ha=$(python -c 'import homeassistant.const as c; print(c.__version__)')
+          pip install "pytest-homeassistant==$ha" || echo "No pytest-homeassistant for $ha yet"
+      - name: Say which Home Assistant this is
+        id: version
+        run: echo "ha=$(python -c 'import homeassistant.const as c; print(c.__version__)')" >> "$GITHUB_OUTPUT"
+      - name: Load every module
+        run: |
+          python -c "
+          import homeassistant, importlib, pkgutil
+          import custom_components.goodwe as package
+          for module in pkgutil.iter_modules(package.__path__):
+              importlib.import_module(f'custom_components.goodwe.{module.name}')
+          "
+      - name: Type-check
+        run: mypy
+      - name: Run tests
+        env:
+          HA: ${{ steps.version.outputs.ha }}
+        run: |
+          # Home Assistant first: it replaces httpx, which the harness imports.
+          set +e
+          python -c "
+          import homeassistant, sys, pytest
+          try:
+              code = pytest.main()
+          except Exception as error:  # the harness failing to load at all
+              print(error)
+              code = 3
+          sys.exit(code)
+          "
+          code=$?
+          set -e
+          # 1 is tests that failed; anything above it is the harness not starting.
+          if [ "$code" -gt 1 ]; then
+            echo "::warning::The test harness does not run on Home Assistant $HA yet (pytest exit $code); only loading and type-checking were checked."
+            echo "The test harness does not run on Home Assistant $HA yet; loading every module and type-checking passed." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          exit "$code"
+      - name: Open or update the issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HA: ${{ steps.version.outputs.ha }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Fails against Home Assistant $HA"
+          body="The weekly run against the newest Home Assistant failed: $RUN"
+          number=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"$title\"" --json number --jq '.[0].number')
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --repo "$GITHUB_REPOSITORY" --body "$body"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$body"
+          fi

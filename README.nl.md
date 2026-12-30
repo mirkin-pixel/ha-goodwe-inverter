@@ -22,14 +22,14 @@ Uit de versie van mletenay komen de schakelaar voor de teruglevergrens, de knopp
 ## Installatie
 
 1. Geef de dongle een vast adres en zorg dat Home Assistant erbij kan: TCP-poort 502, of UDP-poort 8899 bij oudere dongles. Op een ander VLAN is daar een firewallregel voor nodig.
-2. Voeg `https://github.com/mirkin-pixel/ha-goodwe-inverter` in HACS toe als aangepaste repository van het type *Integratie*, download hem en herstart. Of kopieer `custom_components/goodwe` naar je configuratiemap.
+2. Voeg `https://github.com/mirkin-pixel/ha-goodwe-inverter` in de Marketplace (HACS vóór Home Assistant 2026.11) toe als aangepaste repository van het type *Integratie*, download hem en herstart. Of kopieer `custom_components/goodwe` naar je configuratiemap.
 3. **Instellingen → Apparaten & diensten → Integratie toevoegen → GoodWe**, en vul het adres in.
 
 ### Overstappen van een andere GoodWe-integratie
 
 Deze neemt dezelfde plek in (`goodwe`) en gebruikt dezelfde unieke ID's. Instellingen, namen en geschiedenis horen dus behouden te blijven. Maak wel eerst een back-up.
 
-- **Van die van mletenay:** verwijder de *download* in HACS, **niet** de integratie onder Apparaten & diensten. Installeer deze en herstart daarna één keer.
+- **Van die van mletenay:** verwijder de *download* in de Marketplace, **niet** de integratie onder Apparaten & diensten. Installeer deze en herstart daarna één keer.
 - **Van die van Home Assistant zelf:** installeer deze en herstart.
 
 Sensoren die deze versie weglaat, zoals die van een ontbrekende meter, blijven staan als "niet meer geleverd"; die kun je verwijderen. Terug kan op dezelfde manier.

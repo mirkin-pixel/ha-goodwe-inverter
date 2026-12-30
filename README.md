@@ -22,14 +22,14 @@ From mletenay's version come the export limit switch, the start and stop buttons
 ## Installation
 
 1. Give the dongle a fixed address, and make sure Home Assistant can reach it: TCP port 502, or UDP port 8899 for older dongles. On another VLAN that takes a firewall rule.
-2. Add `https://github.com/mirkin-pixel/ha-goodwe-inverter` to HACS as a custom repository of type *Integration*, download it and restart. Or copy `custom_components/goodwe` to your configuration folder.
+2. Add `https://github.com/mirkin-pixel/ha-goodwe-inverter` to the Marketplace (HACS before Home Assistant 2026.11) as a custom repository of type *Integration*, download it and restart. Or copy `custom_components/goodwe` to your configuration folder.
 3. **Settings → Devices & services → Add integration → GoodWe**, and enter the address.
 
 ### Coming from another GoodWe integration
 
 This one takes the same place (`goodwe`) and uses the same unique IDs, so settings, entity names and history are meant to carry over. Make a backup first.
 
-- **From mletenay's:** remove the *download* in HACS, **not** the integration under Devices & services. Install this one, then restart once.
+- **From mletenay's:** remove the *download* in the Marketplace, **not** the integration under Devices & services. Install this one, then restart once.
 - **From Home Assistant's own:** just install this one and restart.
 
 Sensors this version leaves out, such as those of a missing meter, remain as "no longer provided"; you can delete them. To go back, do the same the other way around.
