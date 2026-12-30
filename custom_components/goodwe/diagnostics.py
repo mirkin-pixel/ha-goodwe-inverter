@@ -28,6 +28,7 @@ async def async_get_config_entry_diagnostics(
             "family": type(inverter).__name__,
             "model": inverter.model_name,
             "firmware": inverter.firmware,
+            "arm_version": coordinator.arm_version,
         },
         "last_update_success": coordinator.last_update_success,
         "status": data.status,

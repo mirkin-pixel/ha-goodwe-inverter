@@ -12,9 +12,14 @@ from homeassistant.components.binary_sensor import (
     BinarySensorEntityDescription,
 )
 from homeassistant.const import EntityCategory
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
+from .const import (
+    CONF_VOLTAGE_WARNING,
+    DEFAULT_VOLTAGE_WARNING,
+    VOLTAGE_HYSTERESIS,
+)
 from .coordinator import GoodweConfigEntry, GoodweCoordinator, GoodweData
 from .entity import GoodweEntity
 
@@ -56,6 +61,7 @@ async def async_setup_entry(
     async_add_entities(
         [
             GoodweConnection(coordinator),
+            GoodweVoltageWarning(coordinator),
             *(GoodweProblem(coordinator, description) for description in PROBLEMS),
         ]
     )
@@ -109,3 +115,49 @@ class GoodweProblem(GoodweEntity, BinarySensorEntity):
     def extra_state_attributes(self) -> dict[str, Any]:
         """Return why."""
         return {"reasons": self.entity_description.reasons(self.coordinator.data)}
+
+
+class GoodweVoltageWarning(GoodweEntity, BinarySensorEntity):
+    """Whether a phase nears the voltage at which inverters switch off."""
+
+    _attr_device_class = BinarySensorDeviceClass.PROBLEM
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+
+    def __init__(self, coordinator: GoodweCoordinator) -> None:
+        """Initialize the binary sensor."""
+        super().__init__(coordinator, "grid_voltage_high")
+        self._limit = coordinator.config_entry.options.get(
+            CONF_VOLTAGE_WARNING, DEFAULT_VOLTAGE_WARNING
+        )
+        self._high: set[str] = set()
+        self._judge()
+
+    def _judge(self) -> None:
+        """Work out which phases are too high."""
+        self._high = {
+            phase
+            for phase, voltage in self.coordinator.data.voltages.items()
+            if voltage
+            >= self._limit - (VOLTAGE_HYSTERESIS if phase in self._high else 0)
+        }
+
+    @callback
+    def _handle_coordinator_update(self) -> None:
+        """Judge the new voltages."""
+        self._judge()
+        super()._handle_coordinator_update()
+
+    @property
+    def available(self) -> bool:
+        """Return False without a voltage to judge."""
+        return super().available and bool(self.coordinator.data.voltages)
+
+    @property
+    def is_on(self) -> bool:
+        """Return whether any phase is too high."""
+        return bool(self._high)
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        """Return the phases that are too high."""
+        return {"phases": sorted(self._high), "limit": self._limit}

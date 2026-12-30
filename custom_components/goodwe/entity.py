@@ -29,5 +29,7 @@ class GoodweEntity(CoordinatorEntity[GoodweCoordinator]):
             manufacturer="GoodWe",
             model=inverter.model_name,
             serial_number=serial,
-            sw_version=inverter.firmware,
+            sw_version=" / ".join(
+                filter(None, (inverter.firmware, coordinator.arm_version))
+            ),
         )

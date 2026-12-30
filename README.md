@@ -38,6 +38,14 @@ Sensors this version leaves out, such as those of a missing meter, remain as "no
 
 Pick **Total PV Generation** as solar production. For grid consumption and return, use your smart meter.
 
+## Own use
+
+Under *Configure*, choose the power sensors of your smart meter, taken and returned, or a single one that turns negative when returning. You then get *Home consumption*, *Solar power used at home* and its share in percent.
+
+## Grid voltage and problems
+
+*Grid voltage high* turns on from 250 V on any phase, a limit you can change under *Configure*. Inverters switch off around 253 V. *Problem log* records when a fault or limitation starts and ends, with the reason and duration.
+
 ## Export limit
 
 *Grid export limit switch* turns the limit on, *Grid export limit* sets it: in percent on three-phase models, in watts on single-phase ones.

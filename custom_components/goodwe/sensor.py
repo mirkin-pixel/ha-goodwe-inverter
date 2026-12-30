@@ -25,6 +25,7 @@ from .coordinator import (
     GoodweCoordinator,
 )
 from .entity import GoodweEntity
+from .own_use import own_use_sensors
 
 PARALLEL_UPDATES = 0
 
@@ -126,7 +127,11 @@ async def async_setup_entry(
     coordinator = entry.runtime_data
     values = coordinator.data.values
     has_meter = bool(values.get(METER_COMM_STATUS))
-    entities: list[SensorEntity] = [GoodweStatusSensor(coordinator)]
+    entities: list[SensorEntity] = [
+        GoodweStatusSensor(coordinator),
+        GoodweHighestVoltageSensor(coordinator),
+        *own_use_sensors(coordinator),
+    ]
     entities.extend(
         GoodweSensor(coordinator, describe(sensor, values))
         for sensor in coordinator.inverter.sensors()
@@ -179,3 +184,26 @@ class GoodweStatusSensor(GoodweEntity, SensorEntity):
     def native_value(self) -> str | None:
         """Return the status."""
         return self.coordinator.data.status
+
+
+class GoodweHighestVoltageSensor(GoodweEntity, SensorEntity):
+    """The voltage of the phase that is highest."""
+
+    _attr_device_class = SensorDeviceClass.VOLTAGE
+    _attr_state_class = SensorStateClass.MEASUREMENT
+    _attr_native_unit_of_measurement = "V"
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+
+    def __init__(self, coordinator: GoodweCoordinator) -> None:
+        """Initialize the sensor."""
+        super().__init__(coordinator, "grid_voltage_highest")
+
+    @property
+    def available(self) -> bool:
+        """Return False while there is no voltage."""
+        return super().available and bool(self.coordinator.data.voltages)
+
+    @property
+    def native_value(self) -> float | None:
+        """Return the highest voltage."""
+        return max(self.coordinator.data.voltages.values(), default=None)

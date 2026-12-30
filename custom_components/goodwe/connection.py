@@ -22,6 +22,16 @@ def check_family(inverter: Inverter) -> None:
         raise UnsupportedInverterError(inverter.model_name or "unknown")
 
 
+async def async_read_arm_version(inverter: Inverter) -> str | None:
+    """Return the full ARM firmware version, where the inverter gives it."""
+    try:
+        response = await inverter._read_from_socket(inverter._read_command(30221, 6))
+        version = response.response_data().decode("ascii").strip("\x00 ")
+    except InverterError, OSError, UnicodeDecodeError:
+        return None
+    return version if version.isprintable() and version else None
+
+
 async def _port_open(host: str) -> bool:
     """Return whether Modbus TCP is open, as the library is slow to find out."""
     try:

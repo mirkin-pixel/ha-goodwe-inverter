@@ -109,6 +109,7 @@ async def test_options_keep_what_they_do_not_show(hass, loaded, connect):
         result["flow_id"],
         {
             "scan_interval": 30,
+            "voltage_warning": 250,
             "network_timeout": 4,
             "network_retries": 0,
             "modbus_id": 0,

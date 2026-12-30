@@ -18,11 +18,14 @@ from homeassistant.const import (
     CONF_PORT,
     CONF_PROTOCOL,
     CONF_SCAN_INTERVAL,
+    UnitOfElectricPotential,
     UnitOfTime,
 )
 from homeassistant.core import callback
 from homeassistant.helpers.selector import (
     BooleanSelector,
+    EntitySelector,
+    EntitySelectorConfig,
     NumberSelector,
     NumberSelectorConfig,
     NumberSelectorMode,
@@ -30,17 +33,21 @@ from homeassistant.helpers.selector import (
 
 from .connection import UnsupportedInverterError, async_detect
 from .const import (
+    CONF_GRID_EXPORT,
+    CONF_GRID_IMPORT,
     CONF_KEEP_ALIVE,
     CONF_MODBUS_ID,
     CONF_MODEL_FAMILY,
     CONF_NETWORK_RETRIES,
     CONF_NETWORK_TIMEOUT,
+    CONF_VOLTAGE_WARNING,
     DEFAULT_KEEP_ALIVE,
     DEFAULT_MODBUS_ID,
     DEFAULT_NAME,
     DEFAULT_NETWORK_RETRIES,
     DEFAULT_NETWORK_TIMEOUT,
     DEFAULT_SCAN_INTERVAL,
+    DEFAULT_VOLTAGE_WARNING,
     DOMAIN,
     SUPPORTED_FAMILY,
 )
@@ -62,8 +69,17 @@ def _whole(low: int, high: int, unit: str | None = None) -> vol.All:
     return vol.All(NumberSelector(config), vol.Coerce(int))
 
 
+POWER_SENSOR = EntitySelector(
+    EntitySelectorConfig(domain="sensor", device_class="power")
+)
+GRID_SENSORS = (CONF_GRID_IMPORT, CONF_GRID_EXPORT)
+
 OPTIONS: dict[str, tuple[Any, Any]] = {
     CONF_SCAN_INTERVAL: (DEFAULT_SCAN_INTERVAL, _whole(5, 600, UnitOfTime.SECONDS)),
+    CONF_VOLTAGE_WARNING: (
+        DEFAULT_VOLTAGE_WARNING,
+        _whole(230, 260, UnitOfElectricPotential.VOLT),
+    ),
     CONF_NETWORK_TIMEOUT: (DEFAULT_NETWORK_TIMEOUT, _whole(1, 30, UnitOfTime.SECONDS)),
     CONF_NETWORK_RETRIES: (DEFAULT_NETWORK_RETRIES, _whole(0, 20)),
     CONF_MODBUS_ID: (DEFAULT_MODBUS_ID, _whole(0, 247)),
@@ -158,11 +174,25 @@ class GoodweOptionsFlow(OptionsFlowWithReload):
     ) -> ConfigFlowResult:
         """Ask for the options."""
         stored = self.config_entry.options
+        errors: dict[str, str] = {}
         if user_input is not None:
-            return self.async_create_entry(data={**stored, **user_input})
-        schema = {}
+            if CONF_GRID_EXPORT in user_input and CONF_GRID_IMPORT not in user_input:
+                errors[CONF_GRID_IMPORT] = "import_missing"
+            else:
+                # An emptied field is absent from the input.
+                kept = {k: v for k, v in stored.items() if k not in GRID_SENSORS}
+                return self.async_create_entry(data={**kept, **user_input})
+        schema: dict[Any, Any] = {
+            vol.Optional(key): POWER_SENSOR for key in GRID_SENSORS
+        }
         for key, (default, selector) in OPTIONS.items():
             value = stored.get(key)
             value = default if value is None else value
             schema[vol.Required(key, default=value)] = selector
-        return self.async_show_form(step_id="init", data_schema=vol.Schema(schema))
+        return self.async_show_form(
+            step_id="init",
+            data_schema=self.add_suggested_values_to_schema(
+                vol.Schema(schema), user_input or stored
+            ),
+            errors=errors,
+        )

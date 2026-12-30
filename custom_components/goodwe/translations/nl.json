@@ -35,19 +35,28 @@
   "options": {
     "step": {
       "init": {
-        "title": "Uitlezen",
+        "title": "Opties voor GoodWe",
         "data": {
           "scan_interval": "Interval",
           "network_timeout": "Wachten op antwoord",
           "network_retries": "Nieuwe pogingen",
           "modbus_id": "Modbus-ID",
-          "keep_alive": "Verbinding openhouden"
+          "keep_alive": "Verbinding openhouden",
+          "voltage_warning": "Waarschuwen vanaf deze netspanning",
+          "grid_import_entity": "Vermogen afgenomen van het net",
+          "grid_export_entity": "Vermogen teruggeleverd aan het net"
         },
         "data_description": {
           "scan_interval": "Kies 30 seconden of meer als de SEMS-app gegevens gaat missen.",
-          "modbus_id": "Laat op 0 staan voor de standaardwaarde van de omvormer."
+          "modbus_id": "Laat op 0 staan voor de standaardwaarde van de omvormer.",
+          "voltage_warning": "Omvormers schakelen uit rond 253 V.",
+          "grid_import_entity": "Sensor van je slimme meter. Vul die in om te zien wat het huis verbruikt.",
+          "grid_export_entity": "Laat leeg als de sensor hierboven negatief wordt bij teruglevering."
         }
       }
+    },
+    "error": {
+      "import_missing": "Kies ook de sensor voor het afgenomen vermogen."
     }
   },
   "entity": {
@@ -235,6 +244,18 @@
       },
       "leakage_current": {
         "name": "Lekstroom"
+      },
+      "grid_voltage_highest": {
+        "name": "Hoogste netspanning"
+      },
+      "home_consumption": {
+        "name": "Verbruik in huis"
+      },
+      "own_use": {
+        "name": "Zonnestroom zelf gebruikt"
+      },
+      "own_use_share": {
+        "name": "Aandeel zonnestroom zelf gebruikt"
       }
     },
     "binary_sensor": {
@@ -254,6 +275,17 @@
         "state_attributes": {
           "reasons": {
             "name": "Redenen"
+          }
+        }
+      },
+      "grid_voltage_high": {
+        "name": "Netspanning hoog",
+        "state_attributes": {
+          "phases": {
+            "name": "Fasen"
+          },
+          "limit": {
+            "name": "Grens"
           }
         }
       }
@@ -277,6 +309,27 @@
       },
       "stop_inverter": {
         "name": "Omvormer stoppen"
+      }
+    },
+    "event": {
+      "problem_log": {
+        "name": "Storingslogboek",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "fault_started": "Storing begonnen",
+              "fault_ended": "Storing voorbij",
+              "derating_started": "Vermogen begrensd",
+              "derating_ended": "Vermogen niet meer begrensd"
+            }
+          },
+          "reason": {
+            "name": "Reden"
+          },
+          "duration": {
+            "name": "Duur in seconden"
+          }
+        }
       }
     }
   },

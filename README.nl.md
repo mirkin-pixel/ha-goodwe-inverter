@@ -38,6 +38,14 @@ Sensoren die deze versie weglaat, zoals die van een ontbrekende meter, blijven s
 
 Kies **Totale opbrengst** als zonneproductie. Gebruik voor afname en teruglevering je slimme meter.
 
+## Eigen verbruik
+
+Kies onder *Configureren* de vermogenssensoren van je slimme meter, afname en teruglevering, of één sensor die negatief wordt bij teruglevering. Je krijgt dan *Verbruik in huis*, *Zonnestroom zelf gebruikt* en het aandeel in procenten.
+
+## Netspanning en storingen
+
+*Netspanning hoog* gaat aan vanaf 250 V op een van de fasen; die grens pas je aan onder *Configureren*. Omvormers schakelen uit rond 253 V. *Storingslogboek* legt vast wanneer een storing of begrenzing begint en eindigt, met de reden en de duur.
+
 ## Teruglevergrens
 
 *Teruglevergrens actief* zet de grens aan, *Teruglevergrens* stelt hem in: in procenten bij driefasemodellen, in watt bij eenfasemodellen.

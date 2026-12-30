@@ -15,6 +15,14 @@ CONF_MODEL_FAMILY = "model_family"
 CONF_NETWORK_RETRIES = "network_retries"
 CONF_NETWORK_TIMEOUT = "network_timeout"
 
+CONF_VOLTAGE_WARNING = "voltage_warning"
+CONF_GRID_IMPORT = "grid_import_entity"
+CONF_GRID_EXPORT = "grid_export_entity"
+
+DEFAULT_VOLTAGE_WARNING = 250
+# Keeps the warning from flapping around the limit.
+VOLTAGE_HYSTERESIS = 2
+
 DEFAULT_KEEP_ALIVE = False
 DEFAULT_MODBUS_ID = 0
 DEFAULT_NETWORK_RETRIES = 3
