@@ -1,17 +1,64 @@
 {
   "entity": {
-    "binary_sensor": { "derating": { "default": "mdi:speedometer", "state": { "on": "mdi:speedometer-slow" } } },
-    "button": {
-      "synchronize_clock": { "default": "mdi:clock-check-outline" },
-      "start_inverter": { "default": "mdi:power" },
-      "stop_inverter": { "default": "mdi:power-off" }
+    "binary_sensor": {
+      "derating": {
+        "default": "mdi:speedometer",
+        "state": {
+          "on": "mdi:speedometer-slow"
+        }
+      }
     },
-    "number": { "grid_export_limit": { "default": "mdi:transmission-tower-export" } },
-    "sensor": { "status": { "default": "mdi:solar-power", "state": { "sleeping": "mdi:weather-night", "fault": "mdi:alert" } } },
-    "switch": { "grid_export_limit_switch": { "default": "mdi:transmission-tower-export" } }
+    "button": {
+      "synchronize_clock": {
+        "default": "mdi:clock-check-outline"
+      },
+      "start_inverter": {
+        "default": "mdi:power"
+      },
+      "stop_inverter": {
+        "default": "mdi:power-off"
+      }
+    },
+    "number": {
+      "grid_export_limit": {
+        "default": "mdi:transmission-tower-export"
+      }
+    },
+    "sensor": {
+      "status": {
+        "default": "mdi:solar-power",
+        "state": {
+          "sleeping": "mdi:weather-night",
+          "fault": "mdi:alert"
+        }
+      },
+      "home_consumption": {
+        "default": "mdi:home-lightning-bolt"
+      },
+      "own_use": {
+        "default": "mdi:solar-power"
+      },
+      "own_use_share": {
+        "default": "mdi:percent"
+      }
+    },
+    "switch": {
+      "grid_export_limit_switch": {
+        "default": "mdi:transmission-tower-export"
+      }
+    },
+    "event": {
+      "problem_log": {
+        "default": "mdi:clipboard-text-clock"
+      }
+    }
   },
   "services": {
-    "get_parameter": { "service": "mdi:download" },
-    "set_parameter": { "service": "mdi:upload" }
+    "get_parameter": {
+      "service": "mdi:download"
+    },
+    "set_parameter": {
+      "service": "mdi:upload"
+    }
   }
 }

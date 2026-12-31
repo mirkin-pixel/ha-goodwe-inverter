@@ -49,6 +49,7 @@ ZERO_ASLEEP = (
     "total_inverter_power", "apparent_power", "reactive_power",
 )  # fmt: skip
 METER_COMM_STATUS = "meter_comm_status"
+PHASES = {"L1": "vgrid1", "L2": "vgrid2", "L3": "vgrid3"}
 
 
 @dataclass(frozen=True)
@@ -66,6 +67,15 @@ class GoodweData:
         if self.asleep:
             return STATUS_SLEEPING
         return STATUSES.get(self.values.get("work_mode", -1))
+
+    @property
+    def voltages(self) -> dict[str, float]:
+        """Return the grid voltage of every phase that has one."""
+        return {
+            phase: self.values[key]
+            for phase, key in PHASES.items()
+            if self.values.get(key)
+        }
 
     @property
     def errors(self) -> list[str]:
@@ -105,6 +115,7 @@ class GoodweCoordinator(DataUpdateCoordinator[GoodweData]):
             update_interval=self.awake_interval,
         )
         self.inverter = inverter
+        self.arm_version: str | None = None
         self._failures = 0
         self._lock = asyncio.Lock()
         self._settings: dict[str, Any] = {}

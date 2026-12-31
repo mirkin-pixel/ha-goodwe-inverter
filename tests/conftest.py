@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Iterator
 from datetime import datetime
 from typing import Any
-from unittest.mock import AsyncMock, patch
+from unittest.mock import AsyncMock, Mock, patch
 
 from goodwe.dt import DT
 import pytest
@@ -74,6 +74,9 @@ async def inverter(hass: HomeAssistant) -> DT:
 
     device._sensors = tuple(s for s in device._sensors if s.id_ in VALUES)
     device._settings["grid_export_limit"] = device._DT__settings_three_phase[0]
+    device._read_from_socket = AsyncMock(
+        return_value=Mock(response_data=lambda: b"410-02052-25")
+    )
     device.read_runtime_data = AsyncMock(side_effect=lambda: dict(VALUES))
     device.read_setting = AsyncMock(side_effect=read)
     device.write_setting = AsyncMock(side_effect=write)

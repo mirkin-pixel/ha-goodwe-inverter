@@ -35,19 +35,28 @@
   "options": {
     "step": {
       "init": {
-        "title": "Polling",
+        "title": "GoodWe options",
         "data": {
           "scan_interval": "Interval",
           "network_timeout": "Wait for an answer",
           "network_retries": "Retries",
           "modbus_id": "Modbus ID",
-          "keep_alive": "Keep the connection open"
+          "keep_alive": "Keep the connection open",
+          "voltage_warning": "Warn from this grid voltage",
+          "grid_import_entity": "Power taken from the grid",
+          "grid_export_entity": "Power returned to the grid"
         },
         "data_description": {
           "scan_interval": "Choose 30 seconds or more if the SEMS app starts missing data.",
-          "modbus_id": "Leave at 0 for the default of the inverter."
+          "modbus_id": "Leave at 0 for the default of the inverter.",
+          "voltage_warning": "Inverters switch off around 253 V.",
+          "grid_import_entity": "Sensor of your smart meter. Fill it in to see what the house uses.",
+          "grid_export_entity": "Leave empty if the sensor above turns negative when returning."
         }
       }
+    },
+    "error": {
+      "import_missing": "Also choose the sensor for power taken from the grid."
     }
   },
   "entity": {
@@ -235,6 +244,18 @@
       },
       "leakage_current": {
         "name": "Leakage Current"
+      },
+      "grid_voltage_highest": {
+        "name": "Highest grid voltage"
+      },
+      "home_consumption": {
+        "name": "Home consumption"
+      },
+      "own_use": {
+        "name": "Solar power used at home"
+      },
+      "own_use_share": {
+        "name": "Share of solar power used at home"
       }
     },
     "binary_sensor": {
@@ -254,6 +275,17 @@
         "state_attributes": {
           "reasons": {
             "name": "Reasons"
+          }
+        }
+      },
+      "grid_voltage_high": {
+        "name": "Grid voltage high",
+        "state_attributes": {
+          "phases": {
+            "name": "Phases"
+          },
+          "limit": {
+            "name": "Limit"
           }
         }
       }
@@ -277,6 +309,27 @@
       },
       "stop_inverter": {
         "name": "Stop inverter"
+      }
+    },
+    "event": {
+      "problem_log": {
+        "name": "Problem log",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "fault_started": "Fault started",
+              "fault_ended": "Fault ended",
+              "derating_started": "Output limited",
+              "derating_ended": "Output no longer limited"
+            }
+          },
+          "reason": {
+            "name": "Reason"
+          },
+          "duration": {
+            "name": "Duration in seconds"
+          }
+        }
       }
     }
   },
